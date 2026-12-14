@@ -1,42 +1,17 @@
-import express from 'express';
-import helmet from 'helmet';
-import cookieParser from 'cookie-parser';
-import cors from 'cors';
-import dotenv from 'dotenv';
-import healthRoutes from './routes/healthRoutes.js';
-import errorHandler from './middleware/error.js';
-import authRoutes from './routes/authRoutes.js';
-import applicationRoutes from './routes/applicationRoutes.js';
-import recruiterRoutes from './routes/recruiterRoutes.js';
-import interviewRoutes from './routes/interviewRoutes.js';
+// Load environment variables before any other module reads process.env
+import 'dotenv/config';
+import app from './src/app.js';
+import connectDB from './src/config/db.js';
 
-const app = express();
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is not set. Add it to server/.env');
+  process.exit(1);
+}
 
-// Load environment variables
-dotenv.config();
+const PORT = process.env.PORT || 3001;
 
-// Middleware
-app.use(helmet());
-app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
-  credentials: true
-}));
-app.use(express.json());
-app.use(cookieParser());
+await connectDB();
 
-// Routes
-app.use('/api/health', healthRoutes);
-app.use('/api/auth', authRoutes);
-app.use('/api/applications', applicationRoutes);
-app.use('/api/recruiters', recruiterRoutes);
-app.use('/api/interviews', interviewRoutes);
-
-// 404 handler
-app.use('*', (req, res) => {
-  res.status(404).json({ message: 'Not Found' });
+app.listen(PORT, () => {
+  console.log(`CareerTrack API listening on http://localhost:${PORT}`);
 });
-
-// Centralized error handler
-app.use(errorHandler);
-
-export default app;

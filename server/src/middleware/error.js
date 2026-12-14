@@ -4,8 +4,12 @@ const errorHandler = (err, req, res, next) => {
   let error = { ...err };
   error.message = err.message;
 
-  // Log to console for dev
-  console.error(err.stack);
+  // Log unexpected errors (body parse errors carry their own status)
+  if (err.type === 'entity.parse.failed') {
+    error = new ErrorResponse('Malformed JSON body', 400);
+  } else if (process.env.NODE_ENV !== 'test') {
+    console.error(err.stack);
+  }
 
   // Mongoose bad ObjectId
   if (err.name === 'CastError') {
@@ -22,7 +26,8 @@ const errorHandler = (err, req, res, next) => {
   // Mongoose validation error
   if (err.name === 'ValidationError') {
     const message = Object.values(err.errors)
-      .map((val) => val.message);
+      .map((val) => val.message)
+      .join(', ');
     error = new ErrorResponse(message, 400);
   }
 
@@ -38,10 +43,11 @@ const errorHandler = (err, req, res, next) => {
     error = new ErrorResponse(message, 401);
   }
 
-  res.status(error.statusCode || 500).json({
-    success: error.success,
-    message: error.message,
-    stack: process.env.NODE_ENV === 'development' ? err.stack : {},
+  const status = error.statusCode || 500;
+  res.status(status).json({
+    success: false,
+    message: status === 500 && process.env.NODE_ENV === 'production' ? 'Server error' : error.message,
+    ...(process.env.NODE_ENV === 'development' && status === 500 ? { stack: err.stack } : {}),
   });
 };
 

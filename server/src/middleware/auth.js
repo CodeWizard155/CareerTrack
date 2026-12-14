@@ -1,26 +1,21 @@
 import jwt from 'jsonwebtoken';
-import { User } from '../models/User.js';
 
-const AUTH_SECRET = process.env.JWT_SECRET;
-
+// Accepts the JWT from the httpOnly "token" cookie or an "Authorization: Bearer" header.
 function authenticateToken(req, res, next) {
-  const token = req.header('Authorization')?.split(' ')[1] ??
-    req.cookies['token'];
+  const header = req.header('Authorization');
+  const token = (header?.startsWith('Bearer ') ? header.slice(7) : null) ?? req.cookies?.token;
 
   if (!token) {
-    return res.status(401).json({ success: false, message: 'No token provided' });
+    return res.status(401).json({ success: false, message: 'Not authenticated' });
   }
 
   try {
-    const decoded = jwt.verify(token, AUTH_SECRET) as { id: string; role?: string };
-    // Attach user info to request
-    req.user = decoded;
+    // Read the secret at request time so it is always loaded from .env
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = { id: decoded.id };
     return next();
   } catch (err) {
-    return res.status(401).json({
-      success: false,
-      message: 'Invalid or expired token',
-    });
+    return res.status(401).json({ success: false, message: 'Invalid or expired token' });
   }
 }
 
