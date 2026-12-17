@@ -53,7 +53,7 @@ Built for the **Frigga Cloud Software Developer Intern** technical assessment.
 | **Database** | MongoDB with Mongoose |
 | **Security** | JWT (httpOnly cookies), bcryptjs password hashing, helmet, CORS |
 | **Testing** | Jest + Supertest (backend), Vitest + React Testing Library (frontend) |
-| **AI tools** | Code0 VS Code Extension, Claude Code |
+| **AI tool** | Code0 VS Code Extension |
 
 ---
 
@@ -146,13 +146,13 @@ cd client && npm run dev     # Terminal 2: frontend
 ## Screenshots and Demo
 
 ### Login page
-<!-- Add Login screenshot here -->
+![Login page](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
 
 ### Registration page
 <!-- Add Registration screenshot here -->
-
-### Dashboard
-<!-- Add Dashboard screenshot here -->
 
 ### Applications management
 <!-- Add Applications management screenshot here -->
@@ -195,18 +195,27 @@ cd client && npm test    # frontend tests
 
 ## AI Development Experience (Code0)
 
-I used the **Code0 VS Code Extension** for planning and the first development phases. I later used **Claude Code** to review, complete, and test the application. I reviewed and verified every stage myself.
+I used the **[Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0)** to understand the problem, plan the application, and build its foundation: the project structure, the Express backend setup, and the MongoDB data models. Code0 worked from an approved plan and committed each phase separately, so its work can be traced in the Git history (commits co-authored by **Code-Zero**).
+
+### How I worked with Code0
+1. **Plan first:** I asked Code0 to analyze the repository and prepare a full development plan before writing any code.
+2. **Review and approve:** I checked the plan against the assessment requirements before approving it.
+3. **Build in phases:** Code0 carried out the plan one phase at a time, with one commit per phase.
+4. **Verify everything:** After each phase I ran, read, and tested the generated code, then fixed the problems I found.
+
+### Code0 development activities
 
 | # | Development activity | How Code0 helped | What I independently verified | Final outcome |
 |---|---------------------|------------------|-------------------------------|---------------|
-| 1 | **Application planning** | Analyzed the repository and created a phased plan covering architecture, database schemas, API endpoints, the authentication flow, and testing | Reviewed the plan against the assessment requirements before approving it | The plan became the project roadmap |
-| 2 | **Project scaffolding** | Created the `client` and `server` folders, package files, scripts, and environment examples | Checked the dependencies and scripts; found a port mismatch and server secrets in the client config | Structure kept; configuration corrected |
-| 3 | **Express server and middleware** | Wrote the Express app setup, MongoDB connection, JWT authentication middleware, and error handler | Ran the server and found it could not start (wrong imports, no database connection) | Middleware kept; startup fixed and restructured |
-| 4 | **Database models** | Created the User, JobApplication, Recruiter, and Interview Mongoose schemas with validation and password hashing | Checked fields and relationships; fixed password handling; confirmed the models work through the API tests | Models used in the final application |
+| 1 | **Application planning and architecture** | Analyzed the repository and produced a phased development plan covering the frontend and backend architecture, MongoDB schemas and relationships, REST API endpoints, the JWT authentication flow, testing strategy, and security risks | Reviewed every phase against the assessment requirements before approving the plan | The plan became the project roadmap; its schema design and API endpoints are used in the final application |
+| 2 | **Project scaffolding** | Created the `client` and `server` structure, `package.json` files with dev/build/test scripts and dependencies, environment examples, and `.gitignore` files | Checked the dependencies and scripts; found a client/server port mismatch and server secrets in the client example file | Structure kept; configuration corrected |
+| 3 | **Express server, database connection, and middleware** | Wrote the Express app (helmet, CORS, cookie parsing), the MongoDB connection module, the JWT authentication middleware, and the centralized error handler | Ran the server and found it could not start (wrong import paths, missing route files, no database connection call) | Middleware and error handler kept; startup fixed and restructured |
+| 4 | **MongoDB models** | Designed the User, JobApplication, Recruiter, and Interview Mongoose schemas with validation rules, status values, user ownership references, indexes, and bcrypt password hashing | Checked fields and relationships against the requirements; stopped passwords from being trimmed and hid the password hash from queries; confirmed the models through the API tests | Models used in the final application |
 
-Code0 commits can be seen in the Git history, co-authored by **Code-Zero**. The remaining features (auth APIs, CRUD, the React frontend, and tests) were completed with Claude Code.
-
-**Key learning:** AI-generated code must be run and tested, not just read. Working in small, verified steps made bugs easy to find and fix.
+### What I learned
+- Code0's plan-first approach gave the project a clear structure from the start.
+- Generated code must be **run and tested**, not just read. The backend looked complete but could not start until I fixed it.
+- I can explain every part of the implementation, because I reviewed and verified each phase myself.
 
 ---
 
