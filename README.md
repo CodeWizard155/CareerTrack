@@ -13,7 +13,7 @@ Built for the **Frigga Cloud Software Developer Intern** technical assessment.
 - [Architecture](#architecture)
 - [Setup and Installation](#setup-and-installation)
 - [Running the Application](#running-the-application)
-- [Screenshots and Demo](#screenshots-and-demo)
+- [Screenshots](#screenshots)
 - [Testing and Debugging](#testing-and-debugging)
 - [AI Development Experience (Code0)](#ai-development-experience-code0)
 - [Known Limitations](#known-limitations)
@@ -143,28 +143,13 @@ cd client && npm run dev     # Terminal 2: frontend
 
 ---
 
-## Screenshots and Demo
+## Screenshots
 
 ### Login page
 ![Login page](screenshots/login.png)
 
 ### Dashboard
 ![Dashboard](screenshots/dashboard.png)
-
-### Registration page
-<!-- Add Registration screenshot here -->
-
-### Applications management
-<!-- Add Applications management screenshot here -->
-
-### Recruiters management
-<!-- Add Recruiters management screenshot here -->
-
-### Interviews management
-<!-- Add Interviews management screenshot here -->
-
-### Demo video
-<!-- Add demonstration video link here -->
 
 ---
 
